@@ -1,0 +1,13 @@
+[package]
+name = "transport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+hidpp.workspace = true
+tokio = { workspace = true, features = ["net"] }
+tracing.workspace = true
+thiserror.workspace = true
+libc = "0.2"

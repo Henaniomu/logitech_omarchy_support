@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "henaniomu.radial",
+  "name": "Radial menu",
+  "version": "1.0.0",
+  "author": "henaniomu",
+  "description": "Hold-and-flick radial menus opened from the mouse buttons (hw_customize)",
+  "kinds": ["overlay"],
+  "keepLoaded": true,
+  "entryPoints": { "overlay": "Radial.qml" }
+}

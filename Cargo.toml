@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["crates/hidpp", "crates/transport", "crates/config", "crates/hwd", "crates/web"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/Henaniomu/logitech_omarchy_support"
+
+[workspace.dependencies]
+hidpp = { path = "crates/hidpp" }
+transport = { path = "crates/transport" }
+config = { path = "crates/config" }
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
+serde_json = "1"
+tokio = { version = "1", default-features = false, features = ["rt", "time", "sync", "macros", "signal"] }
+tracing = "0.1"
+thiserror = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

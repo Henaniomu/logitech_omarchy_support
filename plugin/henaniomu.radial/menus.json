@@ -1,0 +1,24 @@
+{
+  "tick": "sharp_state_change",
+  "choose": "completed",
+  "actions": {
+    "title": "Actions",
+    "items": [
+      { "id": "copy",    "label": "Copy",      "icon": "f018f", "exec": ["hw-keys", "copy"] },
+      { "id": "paste",   "label": "Paste",       "icon": "f0192", "exec": ["hw-keys", "paste"] },
+      { "id": "cut",     "label": "Cut",       "icon": "f0190", "exec": ["hw-keys", "cut"] },
+      { "id": "all",     "label": "Select all",    "icon": "f0486", "exec": ["hw-keys", "selectall"] },
+      { "id": "history", "label": "Clipboard",   "icon": "f16e3", "exec": ["omarchy-shell", "shell", "summon", "omarchy.clipboard"] },
+      { "id": "shot",    "label": "Screenshot",       "icon": "f0104", "exec": ["omarchy", "capture", "screenshot"] },
+      { "id": "emoji",   "label": "Emoji",         "icon": "f01f5", "exec": ["omarchy-shell", "shell", "summon", "omarchy.emojis"] },
+      { "id": "close",   "label": "Close window",  "icon": "f05ad", "exec": ["hyprctl", "dispatch", "hl.dsp.window.close()"],
+        "confirm": true, "danger": true, "confirmText": "Close the active window?" }
+    ]
+  },
+  "switcher": {
+    "title": "Switcher",
+    "type": "switcher",
+    "workspaces": 5,
+    "apps": 8
+  }
+}

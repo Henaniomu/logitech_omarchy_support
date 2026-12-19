@@ -1,0 +1,3 @@
+# hw_customize: дати активному користувачу доступ до hidraw-вузлів Logitech без root.
+# Лише ACL (TAG+="uaccess"); input/event-пристрої та клавіатура/миша не чіпаються.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", TAG+="uaccess"

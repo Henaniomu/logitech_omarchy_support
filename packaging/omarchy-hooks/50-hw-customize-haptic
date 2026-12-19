@@ -1,0 +1,11 @@
+#!/bin/bash
+# hw_customize: vibrate the mouse for an Omarchy event.
+# Installed as ~/.config/omarchy/hooks/battery-low.d/ and post-update.d/ (see packaging/).
+# The event name comes from the hook directory it runs from; silent when hwd is not installed or not running.
+case "$(basename "$(dirname "$0")")" in
+  battery-low.d)  event=warning ;;
+  post-update.d)  event=success ;;
+  *)              exit 0 ;;
+esac
+command -v hwd >/dev/null 2>&1 && hwd event "$event" >/dev/null 2>&1
+exit 0

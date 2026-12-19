@@ -1,0 +1,17 @@
+[package]
+name = "hwd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+hidpp.workspace = true
+transport.workspace = true
+config.workspace = true
+tokio = { workspace = true, features = ["net", "io-util"] }
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter", "ansi"] }
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+serde_json.workspace = true

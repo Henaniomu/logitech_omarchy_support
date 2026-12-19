@@ -1,0 +1,19 @@
+#!/bin/bash
+# hw-keys copy|paste|cut|selectall: send the clipboard shortcut that fits the focused window.
+# Terminals use Ctrl+Shift+C/V (Ctrl+C would interrupt the running program), others Ctrl+C/V.
+# Same approach as Omarchy's own "universal copy/paste" bindings.
+set -u
+action=${1:-}
+is_terminal() {
+  hyprctl activewindow -j 2>/dev/null | jq -e '[.tags[]? | sub("\\*$"; "")] | index("terminal") != null' >/dev/null 2>&1
+}
+case $action in
+  copy)      mods="CTRL"; key="C"; is_terminal && mods="CTRL SHIFT" ;;
+  paste)     mods="CTRL"; key="V"; is_terminal && mods="CTRL SHIFT" ;;
+  cut)       mods="CTRL"; key="X" ;;
+  selectall) mods="CTRL"; key="A" ;;
+  *) echo "usage: hw-keys copy|paste|cut|selectall" >&2; exit 2 ;;
+esac
+hyprctl dispatch "hl.dsp.send_key_state({ mods = \"$mods\", key = \"$key\", state = \"down\" })" >/dev/null
+sleep 0.05
+hyprctl dispatch "hl.dsp.send_key_state({ mods = \"$mods\", key = \"$key\", state = \"up\" })" >/dev/null
